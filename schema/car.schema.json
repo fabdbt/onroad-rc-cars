@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:onroad-rc-cars:spec:1:car",
+  "title": "Car package manifest (spec 1)",
+  "description": "cars/<id>/car.json: what a car package contains. Paths are relative to the package folder. See SPEC.md, section 4.",
+  "type": "object",
+  "required": ["spec", "id", "name", "version", "class", "author", "license", "models", "windows", "shell_center", "liveries"],
+  "additionalProperties": false,
+  "patternProperties": {"^x-": {}},
+  "properties": {
+    "spec": {"description": "Version of the standard this package follows.", "const": 1},
+    "id": {"description": "Package id; equals the folder name.", "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+    "name": {"$ref": "#/$defs/names"},
+    "description": {"$ref": "#/$defs/names"},
+    "version": {"description": "Version of the package: MAJOR.MINOR.PATCH.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "class": {"description": "Id of the class the body is made for (classes/<class>.json).", "type": "string", "pattern": "^[a-z][a-z0-9]*$"},
+    "author": {"description": "Who made the package; shown as the attribution.", "type": "string", "minLength": 1},
+    "license": {"description": "SPDX license identifier of the package, for example CC-BY-4.0.", "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"},
+    "preview": {"description": "Picture of the car for menus and lists.", "type": "string", "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\\.(jpg|png)$"},
+    "models": {
+      "type": "object",
+      "required": ["body", "wheel"],
+      "additionalProperties": false,
+      "properties": {
+        "body": {"$ref": "#/$defs/glb"},
+        "wheel": {"$ref": "#/$defs/glb"}
+      }
+    },
+    "windows": {"description": "Window mask, 2048 x 1024.", "$ref": "#/$defs/png"},
+    "shell_center": {
+      "description": "Point [x, y, z] the inner faces of the shell point to; see SPEC.md, section 6.5.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "liveries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "numbers"],
+        "additionalProperties": false,
+        "patternProperties": {"^x-": {}},
+        "properties": {
+          "id": {"description": "Livery id, unique in the package.", "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+          "name": {"$ref": "#/$defs/names"},
+          "file": {"description": "Livery atlas, 2048 x 2560.", "$ref": "#/$defs/png"},
+          "numbers": {
+            "type": "object",
+            "required": ["atlas", "side", "top"],
+            "additionalProperties": false,
+            "properties": {
+              "atlas": {"description": "Race number tiles, 2240 x 672.", "$ref": "#/$defs/png"},
+              "side": {"description": "Top-left corner [x, y] of the 224 px number tile in the side region (2048 x 512).", "$ref": "#/$defs/tile"},
+              "top": {"description": "Top-left corner [x, y] of the 224 px number tile in the top region (2048 x 1024).", "$ref": "#/$defs/tile"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "description": "Texts by language code. English is required.",
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": false,
+      "patternProperties": {"^[a-z]{2}(-[A-Z]{2})?$": {"type": "string", "minLength": 1}}
+    },
+    "glb": {"type": "string", "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\\.glb$"},
+    "png": {"type": "string", "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\\.png$"},
+    "tile": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "integer", "minimum": 0}
+    }
+  }
+}

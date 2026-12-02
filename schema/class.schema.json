@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:onroad-rc-cars:spec:1:class",
+  "title": "Car class (spec 1)",
+  "description": "Dimensions shared by every body of one class: classes/<id>.json. All lengths in meters. See SPEC.md, section 3.",
+  "type": "object",
+  "required": ["spec", "id", "name", "scale", "wheelbase", "half_track", "wheel_radius", "wheel_width",
+               "wheel_tolerance", "ground", "footprint", "body_envelope", "livery_box", "livery_atlas"],
+  "additionalProperties": false,
+  "patternProperties": {"^x-": {}},
+  "properties": {
+    "spec": {"description": "Version of the standard this file follows.", "const": 1},
+    "id": {"description": "Class id; equals the file name without .json.", "type": "string", "pattern": "^[a-z][a-z0-9]*$"},
+    "name": {"$ref": "#/$defs/names"},
+    "scale": {"description": "Scale denominator of the real car (10 for 1/10). Informative.", "type": "number", "exclusiveMinimum": 0},
+    "wheelbase": {"description": "Distance between the front and the rear axle.", "type": "number", "exclusiveMinimum": 0},
+    "half_track": {"description": "Distance from the car's center line to the center of a wheel.", "type": "number", "exclusiveMinimum": 0},
+    "wheel_radius": {"description": "Outer radius of the tire.", "type": "number", "exclusiveMinimum": 0},
+    "wheel_width": {"description": "Overall width of the wheel.", "type": "number", "exclusiveMinimum": 0},
+    "wheel_tolerance": {
+      "description": "How far the wheel model may differ from wheel_radius and wheel_width.",
+      "type": "object",
+      "required": ["radius", "width"],
+      "additionalProperties": false,
+      "properties": {
+        "radius": {"type": "number", "minimum": 0},
+        "width": {"type": "number", "minimum": 0}
+      }
+    },
+    "ground": {"description": "Height of the ground plane in model coordinates (negative: the origin is at wheel-center height).", "type": "number", "maximum": 0},
+    "footprint": {
+      "description": "Plan size of the collision box the game uses for every body of the class. Informative for authors.",
+      "type": "object",
+      "required": ["length", "width"],
+      "additionalProperties": false,
+      "properties": {
+        "length": {"type": "number", "exclusiveMinimum": 0},
+        "width": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "body_envelope": {
+      "description": "Box every vertex of the body model must stay in, and where the painted shell must sit.",
+      "type": "object",
+      "required": ["front", "length", "width", "height", "clearance", "shell_bottom_max"],
+      "additionalProperties": false,
+      "properties": {
+        "front": {"description": "How far the box reaches ahead of the front axle.", "type": "number", "minimum": 0},
+        "length": {"description": "Length of the box, from its front edge backwards.", "type": "number", "exclusiveMinimum": 0},
+        "width": {"description": "Width of the box, symmetric about the center line.", "type": "number", "exclusiveMinimum": 0},
+        "height": {"description": "Top of the box above the ground.", "type": "number", "exclusiveMinimum": 0},
+        "clearance": {"description": "Bottom of the box above the ground.", "type": "number", "minimum": 0},
+        "shell_bottom_max": {"description": "The lowest point of the painted shell may be at most this far above the ground.", "type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "livery_box": {
+      "description": "Projection window of the livery: the part of space the atlas regions cover.",
+      "type": "object",
+      "required": ["front", "length", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "front": {"description": "How far the window reaches ahead of the front axle.", "type": "number", "minimum": 0},
+        "length": {"description": "Length of the window, from its front edge backwards.", "type": "number", "exclusiveMinimum": 0},
+        "width": {"description": "Width of the window, symmetric about the center line.", "type": "number", "exclusiveMinimum": 0},
+        "height": {"description": "Height of the side, front and rear views above the ground.", "type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "livery_atlas": {
+      "description": "Size of the livery atlas in pixels. Spec 1 has one layout: 2048 x 2560.",
+      "const": [2048, 2560]
+    }
+  },
+  "$defs": {
+    "names": {
+      "description": "Display names by language code. English is required.",
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": false,
+      "patternProperties": {"^[a-z]{2}(-[A-Z]{2})?$": {"type": "string", "minLength": 1}}
+    }
+  }
+}

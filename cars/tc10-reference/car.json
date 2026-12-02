@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "id": "tc10-reference",
+  "name": {"en": "Reference touring body", "cs": "Referenční cestovní karoserie"},
+  "version": "1.0.0",
+  "class": "tc10",
+  "author": "Jiří Leták",
+  "license": "CC-BY-4.0",
+  "preview": "preview.jpg",
+  "models": {"body": "body.glb", "wheel": "wheel.glb"},
+  "windows": "windows.png",
+  "shell_center": [0.0, -0.005, 0.13],
+  "liveries": [
+    {"id": "default", "name": {"en": "Stripes", "cs": "Pruhy"}, "file": "liveries/default.png",
+     "numbers": {"atlas": "numbers.png", "side": [1205, 176], "top": [956, 400]}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "id": "tc10-hatch",
+  "name": {"en": "Hatchback test body", "cs": "Zkušební karoserie hatchback"},
+  "version": "1.0.0",
+  "class": "tc10",
+  "author": "Jiří Leták",
+  "license": "CC-BY-4.0",
+  "preview": "preview.jpg",
+  "models": {"body": "body.glb", "wheel": "wheel.glb"},
+  "windows": "windows.png",
+  "shell_center": [0.0, -0.005, 0.15],
+  "liveries": [
+    {"id": "default", "name": {"en": "Blocks", "cs": "Bloky"}, "file": "liveries/default.png",
+     "numbers": {"atlas": "numbers.png", "side": [707, 205], "top": [1246, 400]}}
+  ]
+}

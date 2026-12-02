@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "id": "tc10",
+  "name": {"en": "1/10 electric touring car", "cs": "Elektrické cestovní auto 1/10"},
+  "scale": 10,
+  "wheelbase": 0.257,
+  "half_track": 0.0835,
+  "wheel_radius": 0.032,
+  "wheel_width": 0.026,
+  "wheel_tolerance": {"radius": 0.0005, "width": 0.002},
+  "ground": -0.033,
+  "footprint": {"length": 0.37, "width": 0.2},
+  "body_envelope": {"front": 0.09, "length": 0.42, "width": 0.21, "height": 0.14, "clearance": 0.004, "shell_bottom_max": 0.03},
+  "livery_box": {"front": 0.09, "length": 0.42, "width": 0.21, "height": 0.105},
+  "livery_atlas": [2048, 2560]
+}
