@@ -59,6 +59,51 @@ rear right). The frame of the node is the center of the front axle at wheel-cent
 - Both read the keys they use and require `spec` to be 1. Unknown keys are ignored: the validator
   (`tools/validate.py`) is strict, the loader is lenient.
 
+## Packages outside the project
+
+The packages above live in the module and are imported by Godot. A game can also read packages that a player put in
+a folder of their own, for example `user://cars/<id>/`, without any import step. Such a package is an ordinary
+package folder (SPEC 4) and the loader reads its files at run time.
+
+```gdscript
+CarPack.add_source("user://cars")            # a folder whose subfolders are packages; duplicates are ignored
+var ids := CarPack.scan()                    # usable packages: the module's own first, then each source in order
+for msg in CarPack.scan_errors:              # one message with the folder path per package that was skipped
+	print(msg)
+var pack := CarPack.try_load(ids[0])         # the module's own cars/<id>/ first, then the sources in order
+if pack != null and pack.load_resources() == "":   # "" or an error message with the file path
+	var car := CarModel.new(pack)            # pack.external is true for a package from a source
+```
+
+- `scan()` skips a package, with a message in `scan_errors` (never `push_error`, never a crash), when it does not
+  load (manifest, `spec`, keys, id different from the folder name, an unsafe path, a missing file, an unknown
+  class), when its id is already taken by an earlier package (the module's own packages win), or when a quick
+  check fails: a file over the size limits of SPEC 7, a PNG whose size (read from the IHDR header) is not the
+  standard one (livery atlas: the class's `livery_atlas`, numbers atlas 2240 x 672, window mask 2048 x 1024), a
+  model that is not binary glTF 2.0 (the 12-byte header). `scan()` does not decode an image or a model, so it is
+  cheap; a model that passes it can still fail in `load_resources()`.
+- `load_resources()` loads the body, the wheel, the window mask and every livery and numbers atlas at once. For
+  an external package the result is kept: after an error every later call returns the same message and the
+  accessors return null for the file that failed (so check it before `CarModel.new(pack)`). The triangle limits of
+  SPEC 7 are not checked by the loader; the validator does that.
+- An external package never aborts the application: `get_pack()` sets `_strict` only for the module's own
+  packages.
+- Models: `GLTFDocument.append_from_file()` and `generate_scene()`, packed into a `PackedScene` (every node gets
+  the root as owner), so `CarModel` instantiates it as it does an imported model. Node names and the names of the
+  surface materials (the role materials are matched by `resource_name`, SPEC 5.2) are kept. Like the import of a
+  bundled model, the loader stores the surfaces that have UV coordinates without the attribute compression flag
+  (vertex positions stay 32-bit floats). It makes no lower levels of detail (Godot can generate them only in
+  editor builds) and keeps the order of vertices and triangles of the file, which the import rearranges for the
+  vertex cache. Vertices, normals and triangles are the same as imported; where transparent glass overlaps glass,
+  the order changes how the layers blend, so a car loaded at run time can look slightly different through its
+  windows than the same car imported.
+- Textures: `Image.load_from_file()`, then `fix_alpha_edges()` (the import setting `fix_alpha_border`), then
+  `generate_mipmaps()` for the livery atlases and the window mask but not for the numbers atlas, then
+  `ImageTexture.create_from_image()`. These are the import settings of the table above, so the pixels the shader
+  samples are the same as for an imported package; the numbers atlas must stay without mipmaps.
+- A model generated at run time costs time and memory when a package is loaded: measure it before loading many
+  packages at once.
+
 ## Import settings the look depends on
 
 Godot writes an `.import` file next to every asset. This repository carries them for the bundled cars, written

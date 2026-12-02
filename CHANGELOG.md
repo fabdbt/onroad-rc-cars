@@ -3,6 +3,19 @@
 Changes of the standard, the tools and the bundled cars. The standard has its own number (`spec`); this file
 lists what changed within it.
 
+## Unreleased
+
+Loader (`godot/car_pack.gd`): packages outside the project, read at run time without import.
+
+- `CarPack.add_source()`, `sources()`, `scan()` and `scan_errors`: extra package folders (for example
+  `user://cars`), the ids of the usable packages, one message per skipped package.
+- `try_load()` also finds a package in a source (the module's own packages first); such a package has
+  `external == true`. Quick checks on file sizes, PNG sizes and the glTF 2.0 header.
+- `CarPack.load_resources()`: loads every model and texture of a package now and returns "" or an error message.
+  An external package builds its scenes with `GLTFDocument` and its textures with `Image` and `ImageTexture`, with
+  the same alpha border fix and mipmaps as the import settings of the bundled cars.
+- `get_pack()` never aborts for an external package.
+
 ## 1.0.0 – 2026-12-02
 
 First version of the module, the one Onroad RC Simulator mounts as a git submodule.
