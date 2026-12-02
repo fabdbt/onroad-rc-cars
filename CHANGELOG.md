@@ -3,9 +3,10 @@
 Changes of the standard, the tools and the bundled cars. The standard has its own number (`spec`); this file
 lists what changed within it.
 
-## Unreleased
+## 1.1.0 – 2026-12-02
 
-Loader (`godot/car_pack.gd`): packages outside the project, read at run time without import.
+Loader (`godot/car_pack.gd`): packages outside the project, read at run time without import. The standard is
+unchanged (spec 1).
 
 - `CarPack.add_source()`, `sources()`, `scan()` and `scan_errors`: extra package folders (for example
   `user://cars`), the ids of the usable packages, one message per skipped package.
