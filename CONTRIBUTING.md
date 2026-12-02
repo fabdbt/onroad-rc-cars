@@ -32,6 +32,8 @@ shapes. Fonts used in a livery must allow redistribution of the rendered text.
 - [ ] Race number tiles cover the default number completely on both sides and on the roof.
 - [ ] No real brands, see above.
 - [ ] Sources (a `.blend` file, scripts) are welcome in `cars/<id>/src/`, but not required.
+- [ ] Godot `.import` files are not needed; they are added when the car is bundled with the game
+  ([`godot/README.md`](godot/README.md)).
 
 ## Changes to the standard, the validator or the loader
 

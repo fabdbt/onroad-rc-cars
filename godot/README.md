@@ -61,8 +61,12 @@ rear right). The frame of the node is the center of the front axle at wheel-cent
 
 ## Import settings the look depends on
 
-Godot writes an `.import` file next to every asset. They contain project-specific paths and ids, so each project
-creates its own and they should not be copied between projects. The look depends on these parameters:
+Godot writes an `.import` file next to every asset. This repository carries them for the bundled cars, written
+for the mount at `res://cars/` that Onroad RC Simulator uses, so that a fresh clone imports with the right settings
+and stays clean. Mounted elsewhere, Godot rewrites the paths in them on import and keeps the `uid` and the
+`[params]`. A contributed car may come without them; they are added when the car is bundled. A car imported
+without them gets Godot's defaults (no mipmaps on the livery) and does not look as intended. The look depends on
+these parameters:
 
 | File | Setting |
 |---|---|

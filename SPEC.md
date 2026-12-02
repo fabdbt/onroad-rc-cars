@@ -86,6 +86,8 @@ cars/tc10-reference/
   src/                  optional: sources (scripts, .blend); loaders ignore this folder
 ```
 
+Files that Godot writes next to assets (`*.import`, `*.uid`) may be present; the tools ignore them.
+
 ### 4.1 Manifest
 
 `car.json`, UTF-8, checked by `schema/car.schema.json`.
