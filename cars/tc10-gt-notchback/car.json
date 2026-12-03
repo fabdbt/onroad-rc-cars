@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "id": "tc10-gt-notchback",
+  "name": {"en": "GT notchback", "cs": "GT kupé se stupňovitou zádí"},
+  "description": {"en": "GT3 notchback coupe with an upright cabin, a short trunk and a high wing on swan-neck mounts."},
+  "version": "1.0.0",
+  "class": "tc10",
+  "author": "Fabien Dobat",
+  "license": "CC-BY-4.0",
+  "preview": "preview.jpg",
+  "models": {"body": "body.glb", "wheel": "wheel.glb"},
+  "windows": "windows.png",
+  "shell_center": [0.0, -0.005, 0.16],
+  "liveries": [
+    {"id": "default", "name": {"en": "Fluo chevron", "cs": "Fluo šipka"}, "file": "liveries/default.png",
+     "numbers": {"atlas": "numbers.png", "side": [922, 127], "top": [1009, 400]}}
+  ]
+}

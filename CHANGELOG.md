@@ -3,6 +3,11 @@
 Changes of the standard, the tools and the bundled cars. The standard has its own number (`spec`); this file
 lists what changed within it.
 
+## Unreleased
+
+- Car `tc10-gt-notchback`: a GT3 notchback coupe with an upright cabin, a short trunk, a high wing on swan-neck
+  mounts, and the livery "Fluo chevron", with its generator scripts. The standard is unchanged (spec 1).
+
 ## 1.1.0 – 2026-12-02
 
 Loader (`godot/car_pack.gd`): packages outside the project, read at run time without import. The standard is
