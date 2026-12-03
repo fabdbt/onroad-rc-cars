@@ -43,8 +43,12 @@ You need Blender (or any program that exports glTF), a paint program with layers
 9. **Validate:** `python3 tools/validate.py cars/tc10-<your-name>`. Every message says what is wrong and what to do.
 10. **Add a preview picture and open a pull request.** See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-The game cannot load a package from a folder yet; that is planned. Until then a maintainer checks a contributed
-body in the game during review.
+To try your body in the game (version 0.71 or later) before you open a pull request, put the package folder into
+the `cars` folder of the game's data: in the game menu, My car › Own cars › Open folder. On macOS that is
+`~/Library/Application Support/Onroad RC Simulator/cars/<id>/`. Your body then appears under My car › Body, and a
+package that does not load is listed under Own cars with the reason. From version 0.72, My car › Car viewer shows the
+body from every side, with each livery, paint color and race number, and without the shell to show the chassis. A
+maintainer still checks a contributed body in the game during review.
 
 ## Licenses
 
