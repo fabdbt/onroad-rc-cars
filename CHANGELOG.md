@@ -3,6 +3,11 @@
 Changes of the standard, the tools and the bundled cars. The standard has its own number (`spec`); this file
 lists what changed within it.
 
+## Unreleased
+
+- Car `tc10-gt-coupe`: a long-hood endurance GT coupe with a fastback roof, a high wing on swan-neck mounts, and
+  the livery "Royal lattice", with its generator scripts. The standard is unchanged (spec 1).
+
 ## 1.1.0 – 2026-12-02
 
 Loader (`godot/car_pack.gd`): packages outside the project, read at run time without import. The standard is

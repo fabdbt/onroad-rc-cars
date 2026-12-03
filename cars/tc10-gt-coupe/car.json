@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "id": "tc10-gt-coupe",
+  "name": {"en": "GT coupe", "cs": "GT kupé"},
+  "description": {"en": "Long-hood endurance coupe with a fastback roof and a high wing on swan-neck mounts."},
+  "version": "1.0.0",
+  "class": "tc10",
+  "author": "Fabien Dobat",
+  "license": "CC-BY-4.0",
+  "preview": "preview.jpg",
+  "models": {"body": "body.glb", "wheel": "wheel.glb"},
+  "windows": "windows.png",
+  "shell_center": [0.0, -0.005, 0.16],
+  "liveries": [
+    {"id": "default", "name": {"en": "Royal lattice", "cs": "Královská mřížka"}, "file": "liveries/default.png",
+     "numbers": {"atlas": "numbers.png", "side": [970, 134], "top": [1146, 400]}}
+  ]
+}
