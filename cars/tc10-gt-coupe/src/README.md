@@ -6,8 +6,8 @@ shipped as the source of the models, not as part of the package standard.
 
 - `make_body.py` (Blender) builds the painted shell (`Body`, materials `Paint` and `Glass`), the chassis
   (`Chassis`, unchanged from the reference body except where it follows the new shell), the aero parts (role
-  `Black`): a wide splitter, two dive planes on each corner of the nose, a diffuser with four fins, and a high wing
-  with end plates on swan-neck mounts; and door mirrors with red housings (material `Accent`, kept as authored). It
+  `Black`): a wide splitter, two dive planes on each corner of the nose, a diffuser with four fins, a roof antenna,
+  and a high wing with end plates on swan-neck mounts; and door mirrors with red housings (material `Accent`, kept as authored). It
   exports `body.glb` and `wheel.glb` (the wheel of the reference body).
 - `make_livery.py` (Python with Pillow) draws the decal atlas `liveries/default.png`, the window mask
   `windows.png`, and the race number tiles `numbers.png`.
@@ -25,7 +25,8 @@ An original design with no real brand, team, sponsor or driver. A royal blue bas
 woven with a darker diamond mesh, whose edges break up into loose triangles, sit on the bumper corners, the fender
 tops behind the headlights, both sides of the roof, the rear half of each door and the rear haunches. The front half
 of each door is a yellow panel that carries the race number. Door lines, a handle, a fender vent, louvres, hood vents,
-a wide vertical-slat grille with a red edge, lights, a side exhaust, lettering on the hood and a windshield banner are
+a wide vertical-slat grille with a red edge, large headlights with an LED eyebrow, small
+neutral stickers, a side exhaust, lettering on the hood and a windshield banner are
 drawn in the atlas. A few pinstripes are left transparent and take the paint color chosen in the game. The triangles
 come from a seeded random generator, so the pictures are reproducible.
 

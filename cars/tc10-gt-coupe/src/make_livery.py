@@ -140,6 +140,13 @@ def plate(a, c, angle=0.0):
     a.rsquare(c, PLATE / 2 - 0.0013, 0.0050, WHITE)
     a.text(c, NUMBER, 0.0245, BLACK, angle=angle, italic=0.10)
 
+def sticker(a, c, w, h, bg, text, fg, size, weight=b'Bold'):
+    """Small rectangular sticker with a short neutral text, centered at c (canvas meters)."""
+    x, y = a.px(c)
+    k = K * SS
+    a.d.rounded_rectangle((x - w / 2 * k, y - h / 2 * k, x + w / 2 * k, y + h / 2 * k), radius=0.0008 * k, fill=bg)
+    a.text(c, text, size, fg, weight)
+
 def band(a, pts_lo, pts_hi, col):
     """Area between a lower and an upper edge, each a list of (y_car, height) from front to rear."""
     a.poly([(u_of(y), h) for y, h in pts_lo] + [(u_of(y), h) for y, h in reversed(pts_hi)], col)
@@ -193,7 +200,11 @@ def side(mirror):
     a.text((u_of(-0.092), 0.0290), 'ONROAD', 0.0034, WHITE, b'Bold')
     # neutral lettering: name on the red mass, class on the front fender
     a.text((u_of(-0.196), 0.0300), 'ONROAD RC', 0.0060, WHITE, italic=0.15)
-    a.text((u_of(0.030), 0.0560), 'GT 1/10', 0.0040, WHITE, b'Bold')
+    a.text((u_of(-0.052), 0.0365), 'GT 1/10', 0.0034, WHITE, b'Bold')
+    sticker(a, (u_of(-0.052), 0.0300), 0.0140, 0.0050, WHITE, 'TC10', BLACK, 0.0036)
+    sticker(a, (u_of(-0.052), 0.0238), 0.0140, 0.0045, YELLOW, 'ONROAD', BLACK, 0.0028)
+    sticker(a, (u_of(-0.300), 0.0420), 0.0140, 0.0050, BLACK, 'SPEC 1', WHITE, 0.0032)
+    sticker(a, (u_of(-0.204), 0.0560), 0.0170, 0.0050, WHITE, 'ONROAD', BLUE_DARK, 0.0034)
     return a.done(flip=mirror)
 
 # --- top: red patches on the fender tops behind the headlights, on both sides of the roof and on the rear haunches;
@@ -250,13 +261,16 @@ def front():
         a.poly([(x - 0.0008, 0.0355), (x + 0.0008, 0.0355), (x + 0.0007, 0.0122), (x - 0.0007, 0.0122)], (150, 154, 162, 255))
     rect_h = lambda x0, x1, h0, h1, col: a.poly([(x0, h0), (x1, h0), (x1, h1), (x0, h1)], col)
     rect_h(m - 0.050, m + 0.050, 0.0, 0.0085, BLACK)                     # lower lip above the splitter
-    for s in (1, -1):            # angular headlights high on the fenders
+    for s in (1, -1):            # large angular headlights high on the fenders: LED eyebrow, three projectors, a fang
         def Hd(pts, col): a.poly([(m + s * x, h) for x, h in pts], col)
-        Hd([(0.056, 0.0400), (0.094, 0.0420), (0.100, 0.0505), (0.084, 0.0510), (0.058, 0.0465)], BLACK)
-        Hd([(0.060, 0.0412), (0.091, 0.0430), (0.096, 0.0492), (0.084, 0.0496), (0.062, 0.0455)], (24, 26, 34, 255))
-        Hd([(0.061, 0.0418), (0.090, 0.0434), (0.091, 0.0446), (0.061, 0.0431)], (232, 238, 248, 255))   # light strip
+        Hd([(0.052, 0.0380), (0.096, 0.0405), (0.103, 0.0525), (0.082, 0.0530), (0.056, 0.0470), (0.052, 0.0420)], BLACK)
+        Hd([(0.056, 0.0392), (0.093, 0.0415), (0.099, 0.0512), (0.082, 0.0517), (0.059, 0.0460)], (22, 24, 32, 255))
+        Hd([(0.060, 0.0468), (0.082, 0.0514), (0.099, 0.0510), (0.0985, 0.0498), (0.082, 0.0500), (0.061, 0.0456)],
+           (236, 242, 252, 255))                                                                   # LED eyebrow
+        Hd([(0.056, 0.0392), (0.0585, 0.0392), (0.0600, 0.0455), (0.0575, 0.0455)], (236, 242, 252, 255))   # fang
         for k in range(3):
-            a.circle((m + s * (0.068 + k * 0.007), 0.0466), 0.0016, (210, 216, 230, 255))
+            a.circle((m + s * (0.069 + k * 0.0085), 0.0438 + k * 0.0006), 0.0021, (60, 64, 76, 255))
+            a.circle((m + s * (0.069 + k * 0.0085), 0.0438 + k * 0.0006), 0.0014, (214, 222, 238, 255))
     return a.done()
 
 def rear():

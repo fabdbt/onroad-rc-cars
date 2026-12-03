@@ -372,6 +372,11 @@ def build_aero():
         parts.append(finish(bm, f'Mirror{"R" if sx > 0 else "L"}', 'Accent', smooth=True))
         parts.append(box(f'MirrorStalk{"R" if sx > 0 else "L"}', (sx * (CAB_BASE(yc) + 0.004), yc, zc - 0.004),
                          (0.008, 0.004, 0.0015), 'Black'))
+    # roof antenna: a thin rod raked backward from the middle of the roof
+    ya = -0.150
+    za = GROUND + H_CENTER(ya) - 0.001
+    parts.append(cyl('Antenna', (0.0, ya, za), (0.0, ya - 0.006, za + 0.0165), 0.0006, 'Black', 6))
+    parts.append(cyl('AntennaBase', (0.0, ya, za - 0.0005), (0.0, ya, za + 0.0016), 0.0018, 'Black', 10))
     # high, full-width wing on swan-neck mounts: a cambered profile with the trailing edge higher, a gurney flap,
     # large end plates; the mounts rise from the rear deck behind the wing, arch over it and hold it from above
     zd = GROUND + H_CENTER(-0.300)                 # rear deck
